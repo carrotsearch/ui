@@ -2,12 +2,12 @@ import React, { useEffect, useState } from "react";
 
 import "./NumericSetting.css";
 
-import { view } from "@risingstack/react-easy-state";
+import { observer } from "mobx-react-lite";
 
 import { FormGroup, NumericInput, Slider, InputGroup } from "@blueprintjs/core";
 
 import { ceil125, decimalPlaces } from "../lang/math.js";
-import { Setting } from "./Setting.js";
+import { Setting } from "./Setting.jsx";
 
 const clampWhenInteger = (v, integer) => (integer ? Math.max(1, v) : v);
 
@@ -58,7 +58,7 @@ const useNumberSettingHeuristics = (setting, set, inputStep, initialValue) => {
  * A setting for spinner-based editing of a numeric value. This variant is useful
  * for editing parameters for which minimum or maximum value is not specified.
  */
-export const SpinnerNumericSetting = view(
+export const SpinnerNumericSetting = observer(
   ({ setting, get, set, search, spinnerEnabled = true, children }) => {
     const { label, description, min, max, step, integer } = setting;
 
@@ -121,7 +121,7 @@ export const NumericSettingSimple = SpinnerNumericSetting; // for backward-compa
  * This component applies a number of heuristics to make the experience smooth,
  * including automatic value step computation.
  */
-export const SpinnerAndSliderNumericSetting = view(
+export const SpinnerAndSliderNumericSetting = observer(
   ({ setting, get, set, search }) => {
     const { label, description, min, max, step, integer, onRelease } = setting;
     const value = get(setting);
@@ -210,7 +210,7 @@ export const NumericSetting = SpinnerAndSliderNumericSetting; // for backward-co
  * A numeric setting that uses the native HTML number input. It may show the spinner,
  * but will still allow entering arbitrary numbers.
  */
-export const InputNumericSetting = view(
+export const InputNumericSetting = observer(
   ({ setting, get, set, search, children }) => {
     const { label, description, min, max, integer } = setting;
 

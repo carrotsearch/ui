@@ -1,11 +1,11 @@
 import React, { createContext } from "react";
-import PropTypes from "prop-types";
 
-import { DeferredGroups, Group } from "./Group.js";
+import { DeferredGroups, Group } from "./Group.jsx";
 import { isEmpty } from "../lang/objects.js";
+import { runInAction } from "mobx";
 import { persistentStore } from "../store/persistent-store.js";
 
-export { addFactory } from "./Group.js";
+export { addFactory } from "./Group.jsx";
 
 import { checkSearchMatch, prepareSearchTarget } from "../fuzzysearch.js";
 import { SettingsConfig } from "./Setting";
@@ -41,10 +41,6 @@ export const Settings = ({
       )}
     </SettingsConfig.Provider>
   );
-};
-
-Settings.propTypes = {
-  settings: PropTypes.object.isRequired
 };
 
 export const forEachSetting = (settings, cb) => {
@@ -136,7 +132,10 @@ export const addSettingsSearch = (settings, searchStringProvider) => {
 export const addGroupFolding = (settings, key) => {
   const foldingStore = persistentStore(key, {});
   const isGroupFolded = s => foldingStore[s.id];
-  const setGroupFolded = (s, folded) => (foldingStore[s.id] = folded);
+  const setGroupFolded = (s, folded) =>
+    runInAction(() => {
+      foldingStore[s.id] = folded;
+    });
 
   const foldableGroups = [];
   forEachSetting(settings, s => {
@@ -153,8 +152,10 @@ export const addGroupFolding = (settings, key) => {
 
   const isAllFolded = () => foldableGroups.every(g => foldingStore[g.id]);
   const setFolding = folded => {
-    foldableGroups.forEach(g => {
-      foldingStore[g.id] = folded;
+    runInAction(() => {
+      foldableGroups.forEach(g => {
+        foldingStore[g.id] = folded;
+      });
     });
   };
   const foldAll = () => setFolding(true);

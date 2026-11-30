@@ -1,9 +1,9 @@
 import React from "react";
 
-import { view } from "@risingstack/react-easy-state";
+import { observer } from "mobx-react-lite";
 import { StringSetting } from "./StringSetting";
 
-export const StringArrayTextAreaSetting = view(
+export const StringArrayTextAreaSetting = observer(
   ({ setting, get, set, search }) => {
     const getStringFromArray = setting => get(setting).join("\n");
     const setArrayFromString = (setting, value) =>

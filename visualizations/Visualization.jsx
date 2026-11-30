@@ -1,15 +1,6 @@
 import React, { useEffect, useRef } from "react";
-import PropTypes from "prop-types";
 
 import debounce from "lodash.debounce";
-
-Visualization.propTypes = {
-  impl: PropTypes.object.isRequired,
-  implRef: PropTypes.object,
-  options: PropTypes.object,
-  dataObject: PropTypes.object.isRequired,
-  selection: PropTypes.array
-};
 
 /**
  * Implementation base for Circles and FoamTree.

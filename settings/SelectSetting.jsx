@@ -3,10 +3,10 @@ import React from "react";
 import "./SelectSetting.css";
 
 import { HTMLSelect } from "@blueprintjs/core";
-import { view } from "@risingstack/react-easy-state";
-import { Setting } from "./Setting.js";
+import { observer } from "mobx-react-lite";
+import { Setting } from "./Setting.jsx";
 
-export const SelectSetting = view(({ setting, get, set, search }) => {
+export const SelectSetting = observer(({ setting, get, set, search }) => {
   const {
     label,
     options,

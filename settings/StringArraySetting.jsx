@@ -1,11 +1,11 @@
 import React from "react";
 
-import { view } from "@risingstack/react-easy-state";
+import { observer } from "mobx-react-lite";
 
 import { TagInput } from "@blueprintjs/core";
-import { Setting } from "./Setting.js";
+import { Setting } from "./Setting.jsx";
 
-export const StringArraySetting = view(({ setting, get, set, search }) => {
+export const StringArraySetting = observer(({ setting, get, set, search }) => {
   const { label, description } = setting;
 
   return (

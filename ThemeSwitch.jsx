@@ -1,7 +1,8 @@
 import React, { useEffect } from "react";
 
-import { view } from "@risingstack/react-easy-state";
-import { LightDarkSwitch } from "./LightDarkSwitch.js";
+import { Classes } from "@blueprintjs/core";
+import { observer } from "mobx-react-lite";
+import { LightDarkSwitch } from "./LightDarkSwitch.jsx";
 import { persistentStore } from "./store/persistent-store.js";
 
 const isDarkSchemePreferred = () =>
@@ -19,14 +20,14 @@ export const themeStore = persistentStore(
   }
 );
 
-export const ThemeSwitch = view(() => {
+export const ThemeSwitch = observer(() => {
   const updateTheme = () => {
     const classList = document.body.classList;
     if (themeStore.isDarkTheme()) {
       classList.remove("light");
-      classList.add("bp3-dark", "dark");
+      classList.add(Classes.DARK, "dark");
     } else {
-      classList.remove("bp3-dark", "dark");
+      classList.remove(Classes.DARK, "dark");
       classList.add("light");
     }
   };

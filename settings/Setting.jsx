@@ -1,4 +1,5 @@
 import React, { createContext, useContext } from "react";
+import { action } from "mobx";
 
 import "./Setting.css";
 
@@ -7,7 +8,7 @@ import { VscQuestion } from "react-icons/vsc";
 import {
   DescriptionPopover,
   SettingDescriptionInline
-} from "../DescriptionPopover.js";
+} from "../DescriptionPopover.jsx";
 import { SearchHighlight } from "../fuzzysearch.js";
 
 export const SettingsConfig = createContext({ inlineDescription: true });
@@ -90,6 +91,8 @@ export const Setting = ({
 export const storeAccessors = (store, property) => {
   return {
     get: () => store[property],
-    set: (s, val) => (store[property] = val)
+    set: action((s, val) => {
+      store[property] = val;
+    })
   };
 };

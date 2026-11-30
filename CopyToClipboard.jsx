@@ -4,7 +4,7 @@ import { Button, Classes } from "@blueprintjs/core";
 import { VscClippy, VscCheck, VscClose } from "react-icons/vsc";
 
 import copyToClipboard from "clipboard-copy";
-import { ButtonLink } from "./ButtonLink.js";
+import { ButtonLink } from "./ButtonLink.jsx";
 
 import "./CopyToClipboard.css";
 
@@ -73,7 +73,7 @@ export const CopyToClipboardLink = ({
 export const CopyToClipboard = ({
   contentProvider,
   buttonText = "Copy to clipboard",
-  buttonProps = { small: true, minimal: true }
+  buttonProps = { size: "small", variant: "minimal" }
 }) => {
   const [copy, copyStatus] = useCopy(contentProvider);
 

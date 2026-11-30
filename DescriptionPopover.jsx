@@ -21,7 +21,6 @@ export const DescriptionPopover = ({ description, children }) => {
       canEscapeKeyClose={true}
       isOpen={open}
       onInteraction={setOpen}
-      boundary="viewport"
     >
       {children}
     </Popover>

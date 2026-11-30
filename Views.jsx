@@ -1,12 +1,11 @@
 import React, { useEffect, useState } from "react";
-import PropTypes from "prop-types";
 
 import classNames from "classnames";
-import { view } from "@risingstack/react-easy-state";
+import { observer } from "mobx-react-lite";
 
 import { Button, Classes, ControlGroup, Tab } from "@blueprintjs/core";
-import { PointedTabs } from "./PointedTabs.js";
-import { ToolPopover } from "./ToolPopover.js";
+import { PointedTabs } from "./PointedTabs.jsx";
+import { ToolPopover } from "./ToolPopover.jsx";
 
 import "./Views.css";
 
@@ -41,7 +40,7 @@ export const Tool = ({ tool, id, visible, props }) => {
                 tool.icon
               )
             }
-            minimal={true}
+            variant="minimal"
             title={tool.title}
           />
         </ShowHide>
@@ -97,11 +96,6 @@ const Switch = ({ visible, createElement, overflow }) => {
       <SwitchContent visible={visible} createElement={createElement} />
     </div>
   );
-};
-
-Switch.propTypes = {
-  visible: PropTypes.bool.isRequired,
-  createElement: PropTypes.func.isRequired
 };
 
 export const flattenViews = views =>
@@ -178,20 +172,14 @@ export const Views = ({
   );
 };
 
-Views.propTypes = {
-  activeView: PropTypes.string.isRequired,
-  views: PropTypes.array.isRequired,
-  onViewChange: PropTypes.func.isRequired
-};
-
 export const renderIfNextVisible = comp =>
   React.memo(comp, (prev, next) => !next["visible"]);
 
 /**
- * Wraps a component in an react-easy-state view in such a way that the
+ * Wraps a component in a MobX observer in such a way that the
  * component renders only if the "visible" property passed to it is true.
  * If "visible" is false, the component doesn't render even if the
- * "inner" react-easy-state store changes and would normally force a
+ * "inner" observable store changes and would normally force a
  * re-render.
  *
  * This is useful for wrapping components rendering the content in the
@@ -202,7 +190,7 @@ export const renderIfNextVisible = comp =>
  */
 export const lazyView = component => {
   const Lazy = renderIfNextVisible(props => component(props));
-  return view(props => <Lazy {...props} />);
+  return observer(props => <Lazy {...props} />);
 };
 
 class ViewErrorBoundary extends React.Component {

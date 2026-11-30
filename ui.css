@@ -1,4 +1,4 @@
-@import "~@carrotsearch/theme/theme.css";
+@import "@carrotsearch/theme/theme.css";
 
 body {
   background-color: var(--background-color);
@@ -94,15 +94,15 @@ table td:not(:last-of-type) {
   background: rgba(0, 0, 0, 0.12);
 }
 
-.bp3-dark ::-webkit-scrollbar-track {
+.bp6-dark ::-webkit-scrollbar-track {
   background: rgba(255, 255, 255, 0.03);
 }
 
-.bp3-dark ::-webkit-scrollbar-thumb {
+.bp6-dark ::-webkit-scrollbar-thumb {
   background: rgba(255, 255, 255, 0.07);
 }
 
-.bp3-dark ::-webkit-scrollbar-thumb:hover {
+.bp6-dark ::-webkit-scrollbar-thumb:hover {
   background: rgba(255, 255, 255, 0.12);
 }
 
@@ -130,45 +130,45 @@ table td:not(:last-of-type) {
   background: rgba(0, 0, 0, 0.03);
 }
 
-.bp3-dark .SmallScrollbars *::-webkit-scrollbar-thumb {
+.bp6-dark .SmallScrollbars *::-webkit-scrollbar-thumb {
   background: rgba(255, 255, 255, 0.02);
 }
 
-.bp3-dark .SmallScrollbars *::-webkit-scrollbar-track {
+.bp6-dark .SmallScrollbars *::-webkit-scrollbar-track {
   background: rgba(255, 255, 255, 0.005);
 }
 
-.bp3-dark .SmallScrollbars *:hover::-webkit-scrollbar-thumb {
+.bp6-dark .SmallScrollbars *:hover::-webkit-scrollbar-thumb {
   background: rgba(255, 255, 255, 0.05);
 }
 
-.bp3-dark .SmallScrollbars *:hover::-webkit-scrollbar-thumb:hover {
+.bp6-dark .SmallScrollbars *:hover::-webkit-scrollbar-thumb:hover {
   background: rgba(255, 255, 255, 0.12);
 }
 
-.bp3-dark .SmallScrollbars *:hover::-webkit-scrollbar-track {
+.bp6-dark .SmallScrollbars *:hover::-webkit-scrollbar-track {
   background: rgba(255, 255, 255, 0.03);
 }
 
 /** BlueprintJS tweaks */
-button.bp3-disabled {
+button.bp6-disabled {
   cursor: pointer !important;
 }
 
-.bp3-menu-item > .svg-inline--fa {
+.bp6-menu-item > .svg-inline--fa {
   margin-top: 0.25em;
 }
 
-.bp3-dark .bp3-button.bp3-minimal:active,
-.bp3-dark .bp3-button.bp3-minimal.bp3-active,
-.bp3-button.bp3-minimal:active,
-.bp3-button.bp3-minimal.bp3-active {
+.bp6-dark .bp6-button.bp6-minimal:active,
+.bp6-dark .bp6-button.bp6-minimal.bp6-active,
+.bp6-button.bp6-minimal:active,
+.bp6-button.bp6-minimal.bp6-active {
   background: var(--active-button-background-color);
   box-shadow: inset 0 0 0 1px var(--active-button-border-color);
 }
 
-.bp3-dark .bp3-button.bp3-minimal:hover,
-.bp3-button.bp3-minimal:hover {
+.bp6-dark .bp6-button.bp6-minimal:hover,
+.bp6-button.bp6-minimal:hover {
   background: var(--active-button-background-color-hover);
   box-shadow: inset 0 0 0 1px var(--active-button-border-color-hover);
 }

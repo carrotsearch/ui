@@ -4,10 +4,10 @@ import "./StringArrayMultiselectSetting.css";
 
 import { Checkbox } from "@blueprintjs/core";
 
-import { view } from "@risingstack/react-easy-state";
+import { observer } from "mobx-react-lite";
 import { Setting } from "./Setting";
 
-export const StringArrayMultiselectSetting = view(
+export const StringArrayMultiselectSetting = observer(
   ({ setting, get, set, search }) => {
     const { label, description, options } = setting;
 

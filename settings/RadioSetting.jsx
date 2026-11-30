@@ -3,10 +3,10 @@ import React from "react";
 import "./RadioSetting.css";
 
 import { Radio, RadioGroup } from "@blueprintjs/core";
-import { view } from "@risingstack/react-easy-state";
-import { LabelWithHelp, Setting } from "./Setting.js";
+import { observer } from "mobx-react-lite";
+import { LabelWithHelp, Setting } from "./Setting.jsx";
 
-export const RadioSetting = view(({ setting, get, set, search }) => {
+export const RadioSetting = observer(({ setting, get, set, search }) => {
   const { label, description, options, inline } = setting;
 
   return (

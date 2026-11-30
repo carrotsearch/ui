@@ -1,4 +1,3 @@
-import PropTypes from "prop-types";
 import React from "react";
 
 import "./LightDarkSwitch.css";
@@ -22,8 +21,3 @@ export function LightDarkSwitch(props) {
     </div>
   );
 }
-
-LightDarkSwitch.propTypes = {
-  dark: PropTypes.bool.isRequired,
-  onChange: PropTypes.func.isRequired
-};

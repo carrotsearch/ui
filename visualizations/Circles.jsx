@@ -1,13 +1,6 @@
 import React from "react";
-import { Visualization } from "./Visualization.js";
+import { Visualization } from "./Visualization.jsx";
 import { Circles as CarrotSearchCircles } from "@carrotsearch/circles";
-import PropTypes from "prop-types";
-
-Circles.propTypes = {
-  options: PropTypes.object,
-  dataObject: PropTypes.object.isRequired,
-  selection: PropTypes.array
-};
 
 const impl = {
   embed: options => new CarrotSearchCircles(options),

@@ -1,13 +1,6 @@
 import React from "react";
-import { Visualization } from "./Visualization.js";
+import { Visualization } from "./Visualization.jsx";
 import { FoamTree as CarrotSearchFoamTree } from "@carrotsearch/foamtree";
-import PropTypes from "prop-types";
-
-FoamTree.propTypes = {
-  options: PropTypes.object,
-  dataObject: PropTypes.object.isRequired,
-  selection: PropTypes.array
-};
 
 const impl = {
   embed: options => new CarrotSearchFoamTree(options),

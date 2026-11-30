@@ -2,7 +2,7 @@ import React from "react";
 
 import "./LogEntries.css";
 
-import { view } from "@risingstack/react-easy-state";
+import { observer } from "mobx-react-lite";
 import { VscInfo, VscWarning, VscError } from "react-icons/vsc";
 
 export const ArrayLogger = function () {
@@ -29,7 +29,7 @@ export const LogEntry = ({ entry }) => {
   );
 };
 
-export const LogEntries = view(({ entries }) => {
+export const LogEntries = observer(({ entries }) => {
   return (
     <>
       {entries.map((e, i) => (

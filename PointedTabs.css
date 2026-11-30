@@ -12,35 +12,36 @@
   --pointed-tabs-pointer-border-width: calc(var(--pointed-tabs-border-width));
 }
 
-.PointedTabs > .bp3-tab-list {
+.PointedTabs > .bp6-tab-list {
   border-bottom: var(--pointed-tabs-border-width) solid var(--tab-border-color);
   line-height: 26px;
+  column-gap: 0;
 }
 
-.PointedTabs > .bp3-tab-list > .bp3-tab {
+.PointedTabs > .bp6-tab-list > .bp6-tab {
   color: var(--text-color) !important;
   padding: 0 0.375em;
   overflow: visible;
   line-height: 26px;
 }
-.PointedTabs > .bp3-tab-list > *:not(:last-child) {
+.PointedTabs > .bp6-tab-list > *:not(:last-child) {
   margin-right: 0.25em;
 }
-.PointedTabs > .bp3-tab-list > .bp3-tab + .TabGroupLabel {
+.PointedTabs > .bp6-tab-list > .bp6-tab + .TabGroupLabel {
   margin-left: 1em;
   margin-right: 0em;
   color: var(--text-color-lighter);
 }
-.PointedTabs > .bp3-tab-list > .TabGroupLabel:after {
+.PointedTabs > .bp6-tab-list > .TabGroupLabel:after {
   content: "▸";
   margin-left: 0em;
   opacity: 0.8;
 }
-.PointedTabs > .bp3-tab-list > .bp3-tab[aria-selected="true"] {
+.PointedTabs > .bp6-tab-list > .bp6-tab[aria-selected="true"] {
   box-shadow: var(--tab-accent-color) 0 2px 0 inset !important;
   background-color: var(--tab-background-color) !important;
 }
-.PointedTabs > .bp3-tab-list > .bp3-tab[aria-selected="true"]:after {
+.PointedTabs > .bp6-tab-list > .bp6-tab[aria-selected="true"]:after {
   position: absolute;
   display: block;
   content: "";
@@ -58,6 +59,6 @@
     var(--tab-border-color);
   z-index: 2;
 }
-.PointedTabs > .bp3-tab-list > .bp3-tab-indicator-wrapper {
+.PointedTabs > .bp6-tab-list > .bp6-tab-indicator-wrapper {
   display: none;
 }

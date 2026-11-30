@@ -9,7 +9,7 @@
   color: var(--text-color-light);
   margin-bottom: 2.5em;
 }
-.Setting label.bp3-label {
+.Setting label.bp6-label {
   margin-bottom: 0.5em;
   font-weight: bold;
 }
@@ -31,8 +31,8 @@
 .Setting .HelpIcon:hover {
   opacity: 1;
 }
-.Setting label.bp3-label .bp3-popover-wrapper,
-.Setting label.bp3-label .bp3-popover-target {
+.Setting label.bp6-label .bp6-popover-wrapper,
+.Setting label.bp6-label .bp6-popover-target {
   display: inline;
 }
 

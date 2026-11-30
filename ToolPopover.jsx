@@ -19,11 +19,10 @@ export const ToolPopover = ({
       position={position}
       autoFocus={true}
       popoverClassName={classnames("ToolPopover", popoverClassName)}
-      boundary="viewport"
+      content={childrenArray[1]}
       {...props}
     >
       {childrenArray[0]}
-      {childrenArray[1]}
     </Popover>
   );
 };

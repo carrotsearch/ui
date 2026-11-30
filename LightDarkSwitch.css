@@ -24,11 +24,7 @@
 }
 
 .tgl::selection,
-.tgl:after::selection,
-.tgl:before::selection,
 .tgl *::selection,
-.tgl *:after::selection,
-.tgl *:before::selection,
 .tgl + .tgl-btn::selection {
   background: none;
 }

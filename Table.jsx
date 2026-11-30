@@ -2,9 +2,9 @@ import React, { Fragment, useLayoutEffect } from "react";
 
 import classnames from "classnames";
 
-import { store, view } from "@risingstack/react-easy-state";
+import { observer, useLocalObservable } from "mobx-react-lite";
 
-import { ButtonLink } from "./ButtonLink.js";
+import { ButtonLink } from "./ButtonLink.jsx";
 
 import { Button, InputGroup } from "@blueprintjs/core";
 
@@ -46,10 +46,14 @@ export const useDynamicTableLimit = (
   // should not be visible to the user.
   // For now, we only recompute the number of rows per page when table
   // data changes, we don't do it when window size changes.
-  const limitStore = store({
+  const limitStore = useLocalObservable(() => ({
     limit: initialLimit,
-    limitComputed: false
-  });
+    limitComputed: false,
+    setLimit: limit => {
+      limitStore.limit = limit;
+      limitStore.limitComputed = true;
+    }
+  }));
 
   const rowsPerPage = getRowsPerPage();
   const autoRowsPerPage = rowsPerPage === "auto";
@@ -73,8 +77,7 @@ export const useDynamicTableLimit = (
       const headHeight = getHeight(parent, "thead");
 
       if (minHeight !== Number.MAX_VALUE) {
-        limitStore.limit = Math.floor((tableHeight - headHeight) / minHeight);
-        limitStore.limitComputed = true;
+        limitStore.setLimit(Math.floor((tableHeight - headHeight) / minHeight));
       }
     }
   });
@@ -168,16 +171,19 @@ const SortIcon = ({ direction }) => {
 
 const PagingButton = ({ icon, onClick }) => {
   return (
-    <Button minimal={true} small={true} onClick={onClick}>
+    <Button variant="minimal" size="small" onClick={onClick}>
       {icon}
     </Button>
   );
 };
 
-const IntegerInput = view(({ initial, onChange }) => {
-  const state = store({
-    value: `${initial}`
-  });
+const IntegerInput = observer(({ initial, onChange }) => {
+  const state = useLocalObservable(() => ({
+    value: `${initial}`,
+    setValue: value => {
+      state.value = value;
+    }
+  }));
   const commitValue = () => {
     const val = state.value;
     const parsed = parseInt(val);
@@ -187,9 +193,8 @@ const IntegerInput = view(({ initial, onChange }) => {
   };
   return (
     <InputGroup
-      small={false}
       value={state.value}
-      onChange={e => (state.value = e.target.value)}
+      onChange={e => state.setValue(e.target.value)}
       onKeyUp={e => {
         if (e.key === "Enter") {
           commitValue(e);
@@ -200,7 +205,7 @@ const IntegerInput = view(({ initial, onChange }) => {
   );
 });
 
-export const TablePaging = view(
+export const TablePaging = observer(
   ({
     currentPage,
     pageCount,
@@ -252,7 +257,7 @@ const useSort = spec => {
   const initialSortColumn = spec.columns.find(
     c => c.comparator && c.initialSortOrder
   );
-  const sortStore = store({
+  const sortStore = useLocalObservable(() => ({
     // Use column key in the store rather than column instance.
     // We don't reset sort hook state on spec changes, so if we
     // kept instances, we'd be using stale column reference after
@@ -271,7 +276,7 @@ const useSort = spec => {
         sortStore.direction = sortStore.direction === "desc" ? "asc" : "desc";
       }
     }
-  });
+  }));
   const toggleSort = sortStore.toggle;
   const sortColumn =
     spec.columns.find(c => c.key === sortStore.columnKey) || initialSortColumn;
@@ -301,9 +306,12 @@ const useSort = spec => {
 };
 
 const usePaging = (spec, limit) => {
-  const paging = store({
-    current: 1
-  });
+  const paging = useLocalObservable(() => ({
+    current: 1,
+    setCurrent: page => {
+      paging.current = page;
+    }
+  }));
 
   const rowCount = spec.rowCount;
   const pageCount = Math.ceil(rowCount / limit);
@@ -316,11 +324,11 @@ const usePaging = (spec, limit) => {
     currentPage,
     pageCount,
     start,
-    next: () => (paging.current = Math.min(maxPage, currentPage + 1)),
-    prev: () => (paging.current = Math.max(1, currentPage - 1)),
-    first: () => (paging.current = 1),
-    last: () => (paging.current = maxPage),
-    set: p => (paging.current = Math.min(maxPage, Math.max(1, p)))
+    next: () => paging.setCurrent(Math.min(maxPage, currentPage + 1)),
+    prev: () => paging.setCurrent(Math.max(1, currentPage - 1)),
+    first: () => paging.setCurrent(1),
+    last: () => paging.setCurrent(maxPage),
+    set: p => paging.setCurrent(Math.min(maxPage, Math.max(1, p)))
   };
 };
 
@@ -360,7 +368,7 @@ const ColumnHeader = ({ column, sortDirection, toggleSort }) => {
   }
 };
 
-const TableContent = view(
+const TableContent = observer(
   ({
     spec,
     sort,
@@ -375,9 +383,12 @@ const TableContent = view(
     const { toggleSort, getSortDirection, indices } = sort;
 
     const selectionEnabled = !!onSelectionChanged;
-    const selection = store({
-      index: initialSelectionIndex
-    });
+    const selection = useLocalObservable(() => ({
+      index: initialSelectionIndex,
+      setIndex: index => {
+        selection.index = index;
+      }
+    }));
 
     const onKeyDown = e => {
       if (e.target.matches("input")) {
@@ -410,7 +421,7 @@ const TableContent = view(
     for (let i = start; i < end; i++) {
       const onRowClick = selectionEnabled
         ? () => {
-            selection.index = i;
+            selection.setIndex(i);
             return onSelectionChanged(i);
           }
         : undefined;
@@ -502,7 +513,7 @@ const TableContent = view(
   }
 );
 
-export const Table = view(
+export const Table = observer(
   ({ spec, limit, className, initialSelectionIndex, onSelectionChanged }) => {
     const resolvedSpec = prepareTableSpec(spec);
     const sort = useSort(resolvedSpec);

@@ -4,7 +4,7 @@ import "./AppWithSidePanel.css";
 
 import classnames from "classnames";
 
-import { view } from "@risingstack/react-easy-state";
+import { observer } from "mobx-react-lite";
 import { Button } from "@blueprintjs/core";
 
 const AppSide = ({ logo, button, sideFixed, sideMain }) => {
@@ -24,28 +24,30 @@ const AppSide = ({ logo, button, sideFixed, sideMain }) => {
   );
 };
 
-const AppMain = view(({ welcome, main, isInitial, stats, globalActions }) => {
-  if (isInitial) {
-    return <div className="AppMain AppWelcome">{welcome}</div>;
-  }
+const AppMain = observer(
+  ({ welcome, main, isInitial, stats, globalActions }) => {
+    if (isInitial) {
+      return <div className="AppMain AppWelcome">{welcome}</div>;
+    }
 
-  return (
-    <div className="AppMain">
-      <div className="stats">
-        {stats}
-        {globalActions}
+    return (
+      <div className="AppMain">
+        <div className="stats">
+          {stats}
+          {globalActions}
+        </div>
+
+        {main}
       </div>
-
-      {main}
-    </div>
-  );
-});
+    );
+  }
+);
 
 export const AppMainButton = ({ icon, children, ...props }) => {
   return (
     <Button
       className="AppMainButton"
-      large={true}
+      size="large"
       intent="primary"
       icon={icon}
       {...props}

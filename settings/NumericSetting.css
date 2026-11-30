@@ -1,35 +1,35 @@
-.NumericSetting .bp3-numeric-input > .bp3-input-group {
+.NumericSetting .bp6-numeric-input > .bp6-input-group {
   max-width: 4.5em;
 }
-.NumericSettingSimple .bp3-numeric-input > .bp3-button-group,
-.NumericSetting .bp3-numeric-input > .bp3-button-group {
+.NumericSettingSimple .bp6-numeric-input > .bp6-button-group,
+.NumericSetting .bp6-numeric-input > .bp6-button-group {
   height: 30px;
 }
 .NumericSetting .NumericSettingControls {
   margin-bottom: 0;
 }
-.NumericSettingSimple .NumericSettingControls > .bp3-form-content,
-.NumericSetting .NumericSettingControls > .bp3-form-content {
+.NumericSettingSimple .NumericSettingControls > .bp6-form-content,
+.NumericSetting .NumericSettingControls > .bp6-form-content {
   display: flex;
   width: 100%;
 }
-.NumericSetting .NumericSettingControls .bp3-slider {
+.NumericSetting .NumericSettingControls .bp6-slider {
   position: relative;
   top: 6px;
   margin-left: 3.75em;
   margin-right: 0.5em;
 }
-.NumericSetting .NumericSettingControls .bp3-slider-label {
+.NumericSetting .NumericSettingControls .bp6-slider-label {
   opacity: 0.6;
 }
-.NumericSetting .bp3-slider-handle .bp3-slider-label {
+.NumericSetting .bp6-slider-handle .bp6-slider-label {
   opacity: 1;
 }
-.NumericSetting .bp3-slider-handle:not(.bp3-active) .bp3-slider-label {
+.NumericSetting .bp6-slider-handle:not(.bp6-active) .bp6-slider-label {
   display: none;
 }
 
-.NumericSettingSimple .bp3-numeric-input {
+.NumericSettingSimple .bp6-numeric-input {
   margin-right: 1rem;
 }
 

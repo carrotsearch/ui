@@ -4,18 +4,18 @@ import "./AppContainer.css";
 
 import classnames from "classnames";
 
-import { view } from "@risingstack/react-easy-state";
+import { observer } from "mobx-react-lite";
 
 import {
-  HashRouter as Router,
+  HashRouter,
   Link,
+  Navigate,
   NavLink,
-  Redirect,
   Route,
-  Switch,
+  Routes,
   useLocation,
-  useRouteMatch
-} from "react-router-dom";
+  useMatch
+} from "react-router";
 
 import {
   Button,
@@ -26,20 +26,15 @@ import {
 import { VscError } from "react-icons/vsc";
 
 import { errors } from "./store/errors.js";
-import { ThemeSwitch } from "./ThemeSwitch.js";
-import { ToolPopover } from "./ToolPopover.js";
-import { Loading } from "./Loading.js";
+import { ThemeSwitch } from "./ThemeSwitch.jsx";
+import { ToolPopover } from "./ToolPopover.jsx";
+import { Loading } from "./Loading.jsx";
 
 const AppLink = ({ to, title, children, icon }) => {
   const [open, setOpen] = useState(false);
-  const match = useRouteMatch(to);
+  const match = useMatch({ path: to, end: false });
   return (
-    <NavLink
-      onClick={() => setOpen(false)}
-      className="NavLink AppLink"
-      to={to}
-      activeClassName="active"
-    >
+    <NavLink onClick={() => setOpen(false)} className="NavLink AppLink" to={to}>
       <NavLinkContent
         icon={icon}
         title={title}
@@ -143,32 +138,32 @@ export const AppContainerInternal = ({
       </nav>
 
       <main>
-        <Router>
-          <Switch>
-            <Redirect from="/" to={defaultApp.props.path} exact />
-            {allApps.map(app => {
-              return (
-                <Route
-                  key={app.props.path}
-                  path={app.props.path}
-                  render={() => (
-                    <Suspense fallback={<Loading isLoading={() => true} />}>
-                      {React.createElement(app.props.component)}
-                    </Suspense>
-                  )}
-                />
-              );
-            })}
-            <Redirect to={defaultApp.props.path} />
-          </Switch>
-        </Router>
+        <Routes>
+          {allApps.map(app => {
+            return (
+              <Route
+                key={app.props.path}
+                path={app.props.path + "/*"}
+                element={
+                  <Suspense fallback={<Loading isLoading={() => true} />}>
+                    {React.createElement(app.props.component)}
+                  </Suspense>
+                }
+              />
+            );
+          })}
+          <Route
+            path="*"
+            element={<Navigate to={defaultApp.props.path} replace />}
+          />
+        </Routes>
         <AppError />
       </main>
     </div>
   );
 };
 
-export const App = view(
+export const App = observer(
   ({ path, component, isVisible, icon, title, children }) => {
     const visible = isVisible ? isVisible() : true;
     if (!visible) {
@@ -198,15 +193,13 @@ export const AppErrorContent = ({ children }) => {
       {children}
 
       <div className="AppErrorButtons">
-        <Button outlined={false} onClick={() => errors.dismiss()}>
-          Dismiss
-        </Button>
+        <Button onClick={() => errors.dismiss()}>Dismiss</Button>
       </div>
     </div>
   );
 };
 
-export const AppError = view(() => {
+export const AppError = observer(() => {
   const errorElement = errors.current;
 
   useEffect(() => {
@@ -236,19 +229,15 @@ export const AppContainer = ({ containerClassName, children }) => {
   const more = children[3];
 
   return (
-    <Router>
-      <Switch>
-        <Route path="/">
-          <AppContainerInternal
-            containerClassName={containerClassName}
-            logo={logo}
-            apps={apps}
-            extras={extras}
-          >
-            {more}
-          </AppContainerInternal>
-        </Route>
-      </Switch>
-    </Router>
+    <HashRouter>
+      <AppContainerInternal
+        containerClassName={containerClassName}
+        logo={logo}
+        apps={apps}
+        extras={extras}
+      >
+        {more}
+      </AppContainerInternal>
+    </HashRouter>
   );
 };

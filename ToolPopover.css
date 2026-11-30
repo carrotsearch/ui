@@ -1,4 +1,4 @@
-.ToolPopover .bp3-popover-content {
+.ToolPopover .bp6-popover-content {
   padding: var(--leading);
 }
 
@@ -12,6 +12,6 @@
   margin-bottom: 0;
 }
 
-.ToolPopover.bp3-popover-content-sizing .bp3-popover-content {
+.ToolPopover.bp6-popover-content-sizing .bp6-popover-content {
   max-width: none;
 }

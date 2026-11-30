@@ -1,14 +1,14 @@
 import React from "react";
 
-import { view } from "@risingstack/react-easy-state";
+import { observer } from "mobx-react-lite";
 import classnames from "classnames";
 
-import { displayNoneIf } from "./Optional.js";
+import { displayNoneIf } from "./Optional.jsx";
 import { SectionDivider } from "./SectionDivider";
 
 import "./Section.css";
 
-export const Section = view(
+export const Section = observer(
   ({ label, children, className, style, folded, onHeaderClick }) => {
     const isFolded = folded ? folded() : false;
     return (

@@ -4,15 +4,16 @@ import "./ServiceUrlSetting.css";
 
 import classnames from "classnames";
 
-import { store, view } from "@risingstack/react-easy-state";
+import { observable } from "mobx";
+import { observer, useLocalObservable } from "mobx-react-lite";
 
 import { Button, ControlGroup, InputGroup } from "@blueprintjs/core";
 
-import { Setting } from "./Setting.js";
-import { LogEntry } from "../LogEntries.js";
+import { Setting } from "./Setting.jsx";
+import { LogEntry } from "../LogEntries.jsx";
 import { VscCheck, VscPlug } from "react-icons/vsc";
 
-export const ConnectButton = view(({ store, onClick }) => {
+export const ConnectButton = observer(({ store, onClick }) => {
   const ok = store.status === "ok";
   return (
     <Button
@@ -23,13 +24,13 @@ export const ConnectButton = view(({ store, onClick }) => {
       text={ok ? "" : "Connect"}
       loading={store.status === "loading"}
       onClick={onClick}
-      outlined={ok}
+      variant={ok ? "outlined" : "solid"}
     />
   );
 });
 
 export const createStateStore = overrides => {
-  const urlStore = store(
+  const urlStore = observable(
     Object.assign(
       {
         message: null,
@@ -44,16 +45,16 @@ export const createStateStore = overrides => {
   return urlStore;
 };
 
-export const ServiceUrlSetting = view(({ setting, get, set, search }) => {
+export const ServiceUrlSetting = observer(({ setting, get, set, search }) => {
   const { label, description, stateStore, checkUrl } = setting;
 
-  const urlStore = store({
+  const urlStore = useLocalObservable(() => ({
     url: get(setting),
     setUrl: url => {
       urlStore.url = url;
       stateStore.urlDirty();
     }
-  });
+  }));
 
   const message = stateStore.message ? (
     <LogEntry entry={{ level: "error", message: stateStore.message }} />

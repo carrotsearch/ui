@@ -49,11 +49,11 @@
   width: 2em;
 }
 
-.TablePaging .bp3-input-group {
+.TablePaging .bp6-input-group {
   display: inline;
 }
 
-.TablePaging .bp3-input {
+.TablePaging .bp6-input {
   width: 3em;
   height: 2em;
   vertical-align: 0;
@@ -73,24 +73,24 @@
   font-weight: normal;
 }
 
-.TablePaging .bp3-button {
+.TablePaging .bp6-button {
   color: var(--text-color-lightest);
 }
-.TablePaging .bp3-button .SingleChevron {
+.TablePaging .bp6-button .SingleChevron {
   position: relative;
   bottom: -0.15em;
 }
 
-.TablePaging .bp3-button .DoubleChevronRight {
+.TablePaging .bp6-button .DoubleChevronRight {
   transform: rotate(-90deg);
   right: -0.06em;
 }
-.TablePaging .bp3-button .DoubleChevronLeft,
-.TablePaging .bp3-button .DoubleChevronRight {
+.TablePaging .bp6-button .DoubleChevronLeft,
+.TablePaging .bp6-button .DoubleChevronRight {
   position: relative;
   bottom: -0.12em;
 }
-.TablePaging .bp3-button .DoubleChevronLeft {
+.TablePaging .bp6-button .DoubleChevronLeft {
   transform: rotate(90deg);
   left: -0.06em;
   bottom: -0.18em;

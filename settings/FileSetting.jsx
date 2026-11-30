@@ -1,39 +1,39 @@
-import React, { useCallback } from "react";
+import React, { useCallback, useState } from "react";
 
 import "./FileSetting.css";
 
-import filesize from "filesize";
+import { filesize } from "filesize";
 import classnames from "classnames";
 
-import { view, store } from "@risingstack/react-easy-state";
+import { observer } from "mobx-react-lite";
 import { useDropzone } from "react-dropzone";
 import { Button } from "@blueprintjs/core";
-import { Setting } from "./Setting.js";
+import { Setting } from "./Setting.jsx";
 
-export const FileSetting = view(({ setting, get, set, search }) => {
+export const FileSetting = observer(({ setting, get, set, search }) => {
   const { label, description } = setting;
-  const currentFile = store({ file: null });
+  const [currentFile, setCurrentFile] = useState(null);
 
   const onDrop = useCallback(
     acceptedFiles => {
       if (acceptedFiles.length > 0) {
         const file = acceptedFiles[0];
-        currentFile.file = file;
+        setCurrentFile(file);
         set(setting, file);
       }
     },
-    [set, setting, currentFile]
+    [set, setting]
   );
   const { getRootProps, getInputProps, isDragActive } = useDropzone({
     onDrop,
     multiple: false
   });
 
-  const fileInfo = currentFile.file ? (
+  const fileInfo = currentFile ? (
     <div className="FileSettingFileInfo">
-      <span>{currentFile.file.name}</span>
-      <span>{filesize(currentFile.file.size)}</span>
-      <span>{currentFile.file.type}</span>
+      <span>{currentFile.name}</span>
+      <span>{filesize(currentFile.size)}</span>
+      <span>{currentFile.type}</span>
     </div>
   ) : null;
 
@@ -54,7 +54,7 @@ export const FileSetting = view(({ setting, get, set, search }) => {
         >
           {fileInfo}
           <div>
-            <Button small={true}>Browse</Button> or drag 'n' drop your file
+            <Button size="small">Browse</Button> or drag 'n' drop your file
             here.
           </div>
         </div>

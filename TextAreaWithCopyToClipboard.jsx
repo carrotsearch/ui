@@ -3,7 +3,7 @@ import React from "react";
 import "./TextAreaWithCopyToClipboard.css";
 
 import { FormGroup, TextArea } from "@blueprintjs/core";
-import { CopyToClipboard } from "@carrotsearch/ui/CopyToClipboard.js";
+import { CopyToClipboard } from "@carrotsearch/ui/CopyToClipboard.jsx";
 
 const LabelWithCopyToClipboard = props => {
   return (

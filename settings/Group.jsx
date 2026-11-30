@@ -1,23 +1,22 @@
 import React, { useEffect, useState } from "react";
-import PropTypes from "prop-types";
 
-import { view } from "@risingstack/react-easy-state";
+import { observer } from "mobx-react-lite";
 
-import { Section } from "../Section.js";
-import { RadioSetting } from "./RadioSetting.js";
-import { BooleanSetting } from "./BooleanSetting.js";
-import { StringSetting } from "./StringSetting.js";
+import { Section } from "../Section.jsx";
+import { RadioSetting } from "./RadioSetting.jsx";
+import { BooleanSetting } from "./BooleanSetting.jsx";
+import { StringSetting } from "./StringSetting.jsx";
 import {
   InputNumericSetting,
   SpinnerAndSliderNumericSetting,
   SpinnerNumericSetting
-} from "./NumericSetting.js";
-import { SelectSetting } from "./SelectSetting.js";
-import { StringArraySetting } from "./StringArraySetting.js";
-import { FileSetting } from "./FileSetting.js";
-import { ServiceUrlSetting } from "./ServiceUrlSetting.js";
-import { displayNoneIf } from "../Optional.js";
-import { DeferredPlaceholder } from "../Deferred.js";
+} from "./NumericSetting.jsx";
+import { SelectSetting } from "./SelectSetting.jsx";
+import { StringArraySetting } from "./StringArraySetting.jsx";
+import { FileSetting } from "./FileSetting.jsx";
+import { ServiceUrlSetting } from "./ServiceUrlSetting.jsx";
+import { displayNoneIf } from "../Optional.jsx";
+import { DeferredPlaceholder } from "../Deferred.jsx";
 
 import { checkSearchMatch, SearchHighlight } from "../fuzzysearch.js";
 import { StringArrayTextAreaSetting } from "./StringArrayTextAreaSetting";
@@ -45,7 +44,7 @@ const useDeferredDisplay = (setting, timeout) => {
   return [deferredSetting, deferred && allVisible.length > 1];
 };
 
-export const DeferredGroups = view(({ timeout, setting, ...props }) => {
+export const DeferredGroups = observer(({ timeout, setting, ...props }) => {
   const [deferredSetting, hasMore] = useDeferredDisplay(setting, timeout);
   const initializing = hasMore ? <DeferredPlaceholder /> : null;
   return (
@@ -56,7 +55,7 @@ export const DeferredGroups = view(({ timeout, setting, ...props }) => {
   );
 });
 
-export const Group = view(({ setting, get, set, className, search }) => {
+export const Group = observer(({ setting, get, set, className, search }) => {
   const { label, labelSearchTarget, description, descriptionSearchTarget } =
     setting;
 
@@ -211,7 +210,3 @@ const getFactory = s => {
 };
 
 export const addFactory = (type, factory) => (factories[type] = factory);
-
-Group.propTypes = {
-  setting: PropTypes.object.isRequired
-};

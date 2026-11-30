@@ -2,11 +2,11 @@ import React from "react";
 import "./BooleanSetting.css";
 
 import { Checkbox, FormGroup } from "@blueprintjs/core";
-import { view } from "@risingstack/react-easy-state";
-import { SettingDescriptionPopover } from "./Setting.js";
+import { observer } from "mobx-react-lite";
+import { SettingDescriptionPopover } from "./Setting.jsx";
 import { SearchHighlight } from "../fuzzysearch.js";
 
-export const BooleanSetting = view(({ setting, get, set, search }) => {
+export const BooleanSetting = observer(({ setting, get, set, search }) => {
   const { description } = setting;
   return (
     <FormGroup className="BooleanSetting Setting">
