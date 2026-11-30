@@ -6,7 +6,7 @@ import { observer } from "mobx-react-lite";
 
 import { FormGroup, NumericInput, Slider, InputGroup } from "@blueprintjs/core";
 
-import { ceil125, decimalPlaces } from "../lang/math.js";
+import { ceil125, decimalPlaces, normalizeNumber } from "../lang/math.js";
 import { Setting } from "./Setting.jsx";
 
 const clampWhenInteger = (v, integer) => (integer ? Math.max(1, v) : v);
@@ -15,13 +15,15 @@ const clampWhenInteger = (v, integer) => (integer ? Math.max(1, v) : v);
  * Common heuristics for the spinner and spinner+slider number editors.
  */
 const useNumberSettingHeuristics = (setting, set, inputStep, initialValue) => {
-  const { min, integer } = setting;
+  const { min, max, integer } = setting;
 
   const inputPrecision = decimalPlaces(inputStep);
 
   // Render value in the input box with fewest decimal places possible.
   const formatInputValue = v =>
-    (v * 1.0).toFixed(Math.min(decimalPlaces(v), inputPrecision));
+    Number.isFinite(v)
+      ? (v * 1.0).toFixed(Math.min(decimalPlaces(v), inputPrecision))
+      : "";
 
   // Internal storage of the string entered in the input box.
   // We cannot convert immediately to a number because it wouldn't be possible
@@ -30,11 +32,18 @@ const useNumberSettingHeuristics = (setting, set, inputStep, initialValue) => {
     formatInputValue(initialValue)
   );
   useEffect(() => {
-    setStringValue(initialValue);
+    setStringValue(formatInputValue(initialValue));
   }, [initialValue]);
 
   // Triggers the change for the parent component to react on.
   const onNumberValueChange = (v, step) => {
+    // Never let an invalid value (empty input, for example) through to the store,
+    // revert to the last valid value instead.
+    if (!Number.isFinite(v)) {
+      setStringValue(formatInputValue(initialValue));
+      return;
+    }
+
     // The slider component sometimes delivers values along the lines of 0.499999999.
     // We'll round this up to the required precision, removing the long tail.
     const m = Math.pow(10, inputPrecision);
@@ -43,10 +52,9 @@ const useNumberSettingHeuristics = (setting, set, inputStep, initialValue) => {
     // For integer inputs, we align the successive slider values to me multiples of the
     // step value. For example, if the setting has a 2...100 range and step of 5, make the slider
     // produce values of 2, 5, 10, 15, ... rather than 2, 7, 12, 17.
-    const toSet =
-      integer && Number.isFinite(min)
-        ? Math.max(min, vRounded - (vRounded % step))
-        : vRounded;
+    const aligned =
+      integer && Number.isFinite(min) ? vRounded - (vRounded % step) : vRounded;
+    const toSet = normalizeNumber(aligned, { min, max, integer });
     setStringValue(formatInputValue(toSet));
     set(setting, toSet);
   };
@@ -215,9 +223,35 @@ export const InputNumericSetting = observer(
     const { label, description, min, max, integer } = setting;
 
     const value = get(setting);
-    const floorValueIfInteger = () => {
-      if (integer) {
-        set(setting, Math.floor(value));
+    const format = v => (Number.isFinite(v) ? `${v}` : "");
+
+    // Internal storage of the string entered in the input box. Only valid
+    // numbers are passed to the parent component.
+    const [stringValue, setStringValue] = useState(format(value));
+    useEffect(() => {
+      setStringValue(format(value));
+    }, [value]);
+
+    const onChange = e => {
+      const text = e.target.value;
+      setStringValue(text);
+
+      // Propagate values that are valid as they are. The remaining ones
+      // (out of range, for example) are corrected when the focus leaves the box.
+      const parsed = parseFloat(text);
+      if (normalizeNumber(parsed, setting) === parsed) {
+        set(setting, parsed);
+      }
+    };
+
+    const commitStringValue = () => {
+      const normalized = normalizeNumber(stringValue, setting);
+      if (normalized === undefined) {
+        // Revert to the last valid value.
+        setStringValue(format(value));
+      } else {
+        setStringValue(format(normalized));
+        set(setting, normalized);
       }
     };
 
@@ -235,12 +269,13 @@ export const InputNumericSetting = observer(
           className="NumericSettingControls"
         >
           <InputGroup
-            value={value}
+            value={stringValue}
             type="number"
             min={min}
             max={max}
-            onBlur={floorValueIfInteger}
-            onChange={e => set(setting, e.target.value)}
+            step={integer ? 1 : "any"}
+            onBlur={commitStringValue}
+            onChange={onChange}
             fill={false}
           />
           {children}

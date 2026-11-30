@@ -9,8 +9,33 @@ import { LRUCache } from "lru-cache";
 export const persistentStore = (key, defaults, methods) => {
   const resolvedDefaults = defaults instanceof Function ? defaults() : defaults;
 
+  // Earlier versions could save invalid numbers (NaN, serialized as null, or strings).
+  // Convert such values to numbers or drop them, so that the default value applies.
+  const sanitize = stored => {
+    if (stored === null || typeof stored !== "object") {
+      return stored;
+    }
+    const result = { ...stored };
+    Object.keys(result).forEach(prop => {
+      if (typeof resolvedDefaults?.[prop] !== "number") {
+        return;
+      }
+      const value = result[prop];
+      const number =
+        typeof value === "string" && value.trim() !== ""
+          ? Number(value)
+          : value;
+      if (typeof number === "number" && Number.isFinite(number)) {
+        result[prop] = number;
+      } else {
+        delete result[prop];
+      }
+    });
+    return result;
+  };
+
   const backingStore = observable(
-    Object.assign({}, resolvedDefaults, storage.get(key), methods, {
+    Object.assign({}, resolvedDefaults, sanitize(storage.get(key)), methods, {
       resetToDefaults: () => {
         // Assume a flat object for now
         Object.keys(resolvedDefaults).forEach(prop => {

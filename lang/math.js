@@ -24,3 +24,24 @@ export const decimalPlaces = (v, max = 3) => {
   }
   return max;
 };
+
+/**
+ * Converts the provided number or string to a valid numeric value: truncated
+ * to an integer if required and clamped to the [min, max] range, if provided.
+ * Returns undefined if the input cannot be interpreted as a finite number.
+ */
+export const normalizeNumber = (v, { min, max, integer = false } = {}) => {
+  const parsed = typeof v === "string" ? parseFloat(v) : v;
+  if (typeof parsed !== "number" || !Number.isFinite(parsed)) {
+    return undefined;
+  }
+
+  let result = integer ? Math.trunc(parsed) : parsed;
+  if (Number.isFinite(min)) {
+    result = Math.max(min, result);
+  }
+  if (Number.isFinite(max)) {
+    result = Math.min(max, result);
+  }
+  return result;
+};
