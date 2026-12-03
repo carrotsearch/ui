@@ -1,5 +1,5 @@
 import React, { useEffect, useState } from "react";
-import { Popover, PopoverPosition } from "@blueprintjs/core";
+import { PopoverNext } from "@blueprintjs/core";
 
 export const DescriptionPopover = ({ description, children }) => {
   const [open, setOpen] = useState(false);
@@ -15,15 +15,16 @@ export const DescriptionPopover = ({ description, children }) => {
     };
   }, []);
   return (
-    <Popover
+    <PopoverNext
       content={<Description description={description} />}
-      position={PopoverPosition.RIGHT_BOTTOM}
+      placement="right-end"
       canEscapeKeyClose={true}
+      shouldReturnFocusOnClose={false}
       isOpen={open}
       onInteraction={setOpen}
     >
       {children}
-    </Popover>
+    </PopoverNext>
   );
 };
 
